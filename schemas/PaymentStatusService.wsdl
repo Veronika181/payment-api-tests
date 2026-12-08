@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SOAP 1.1 service of the simulated Demo Bank: returns the status of a payment by its EndToEndId. -->
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:ps="urn:demobank:payments:status:v1"
+                  targetNamespace="urn:demobank:payments:status:v1"
+                  name="PaymentStatusService">
+
+  <wsdl:types>
+    <xs:schema targetNamespace="urn:demobank:payments:status:v1" elementFormDefault="qualified">
+      <xs:element name="GetPaymentStatusRequest">
+        <xs:complexType>
+          <xs:sequence><xs:element name="EndToEndId" type="xs:string"/></xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPaymentStatusResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="EndToEndId" type="xs:string"/>
+            <xs:element name="Status" type="xs:string"/>
+            <xs:element name="ReasonCode" type="xs:string"/>
+            <xs:element name="Amount" type="xs:decimal"/>
+            <xs:element name="Currency" type="xs:string"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+
+  <wsdl:message name="GetPaymentStatusInput">
+    <wsdl:part name="parameters" element="ps:GetPaymentStatusRequest"/>
+  </wsdl:message>
+  <wsdl:message name="GetPaymentStatusOutput">
+    <wsdl:part name="parameters" element="ps:GetPaymentStatusResponse"/>
+  </wsdl:message>
+
+  <wsdl:portType name="PaymentStatusPort">
+    <wsdl:operation name="GetPaymentStatus">
+      <wsdl:input message="ps:GetPaymentStatusInput"/>
+      <wsdl:output message="ps:GetPaymentStatusOutput"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="PaymentStatusBinding" type="ps:PaymentStatusPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetPaymentStatus">
+      <soap:operation soapAction="urn:demobank:payments:status:v1:GetPaymentStatus"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="PaymentStatusService">
+    <wsdl:port name="PaymentStatusPort" binding="ps:PaymentStatusBinding">
+      <soap:address location="http://localhost:8000/soap/PaymentStatusService"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

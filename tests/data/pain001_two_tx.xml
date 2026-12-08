@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Valid pain.001: one batch from Jana Nováková with two SEPA credit transfers. -->
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.09">
+  <CstmrCdtTrfInitn>
+    <GrpHdr>
+      <MsgId>MSG-2026-12-08-0001</MsgId>
+      <CreDtTm>2026-12-08T09:30:00</CreDtTm>
+      <NbOfTxs>2</NbOfTxs>
+      <InitgPty><Nm>Jana Novakova</Nm></InitgPty>
+    </GrpHdr>
+    <PmtInf>
+      <PmtInfId>PMT-0001</PmtInfId>
+      <PmtMtd>TRF</PmtMtd>
+      <PmtTpInf><SvcLvl><Cd>SEPA</Cd></SvcLvl></PmtTpInf>
+      <ReqdExctnDt><Dt>2026-12-09</Dt></ReqdExctnDt>
+      <Dbtr><Nm>Jana Novakova</Nm></Dbtr>
+      <DbtrAcct><Id><IBAN>CZ5401000000001111111111</IBAN></Id></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>KOMBCZPPXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtTrfTxInf>
+        <PmtId><EndToEndId>E2E-XML-0001</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="EUR">150.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>COBADEFFXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr><Nm>Max Mustermann</Nm></Cdtr>
+        <CdtrAcct><Id><IBAN>DE89370400440532013000</IBAN></Id></CdtrAcct>
+        <RmtInf><Ustrd>Invoice 2026-118</Ustrd></RmtInf>
+      </CdtTrfTxInf>
+      <CdtTrfTxInf>
+        <PmtId><EndToEndId>E2E-XML-0002</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="EUR">49.90</InstdAmt></Amt>
+        <Cdtr><Nm>Anna de Vries</Nm></Cdtr>
+        <CdtrAcct><Id><IBAN>NL91ABNA0417164300</IBAN></Id></CdtrAcct>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>
