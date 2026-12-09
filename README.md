@@ -25,7 +25,7 @@ Test data is not hard-coded: tests ask the database for what they need
 (*"an active account with at least 100 000.01 EUR"*) with the named queries in
 [`sql/test_data_queries.sql`](sql/test_data_queries.sql).
 
-📄 [Test plan](docs/test-plan.md) · 📋 [Test cases (Xray style)](docs/test-cases.md)
+🧭 [Test strategy (risks, levels, release criteria)](docs/test-strategy.md) · 📄 [Test plan](docs/test-plan.md) · 📋 [Test cases (Xray style)](docs/test-cases.md)
 
 ## Found while testing
 
@@ -49,6 +49,8 @@ pytest -m "not kafka" --html=reports/report.html --self-contained-html
 pytest -m smoke                                         # the quick ones
 ```
 
+CI runs the same two jobs in GitHub Actions ([`tests.yml`](.github/workflows/tests.yml)) and in GitLab CI
+([`.gitlab-ci.yml`](.gitlab-ci.yml), JUnit results in the merge request).
 The Kafka test runs in CI against a Kafka container. With your own broker:
 `KAFKA_BOOTSTRAP_SERVERS=localhost:9092 pytest -m kafka`.
 
@@ -68,8 +70,9 @@ service/        the simulated payment service (FastAPI, lxml, SQLite)
 schemas/        simplified pain.001.001.09 XSD, WSDL of the SOAP status service
 sql/            schema, seed accounts, named queries for test data
 tests/          pytest tests, tests/data/ holds the sample pain.001
-docs/           test plan and test cases
+docs/           test strategy, test plan and test cases
 .github/        CI: API/XML/SOAP job with HTML report, Kafka job with a broker
+.gitlab-ci.yml  the same pipeline for GitLab CI
 ```
 
 ## Notes
