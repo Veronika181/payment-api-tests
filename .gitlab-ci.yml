@@ -1,0 +1,76 @@
+# The same tests as .github/workflows/tests.yml, for GitLab CI.
+# A red job blocks the merge request; JUnit results show up in the merge request widget.
+
+stages:
+  - test
+
+default:
+  image: python:3.12-slim
+  cache:
+    key:
+      files: [requirements.txt]
+    paths: [.cache/pip]
+  before_script:
+    - pip install -r requirements.txt
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+
+api-xml-soap:
+  stage: test
+  script:
+    - pytest -m "not kafka" --html=reports/report.html --self-contained-html --junitxml=reports/junit.xml
+  artifacts:
+    when: always
+    expire_in: 2 weeks
+    paths: [reports/]
+    reports:
+      junit: reports/junit.xml
+
+kafka:
+  stage: test
+  services:
+    - name: apache/kafka:3.9.1
+      alias: kafka
+  variables:
+    # Single-node KRaft broker that the job reaches as kafka:9092.
+    KAFKA_NODE_ID: "1"
+    KAFKA_PROCESS_ROLES: "broker,controller"
+    KAFKA_LISTENERS: "PLAINTEXT://:9092,CONTROLLER://:9093"
+    KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:9092"
+    KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+    KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT"
+    KAFKA_CONTROLLER_QUORUM_VOTERS: "1@localhost:9093"
+    KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: "1"
+    KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: "1"
+    KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: "1"
+    KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  script:
+    # GitLab has no health check for services: wait until the broker answers.
+    - |
+      python - <<'EOF'
+      import time
+      from kafka import KafkaAdminClient
+      for attempt in range(60):
+          try:
+              KafkaAdminClient(bootstrap_servers="kafka:9092").close()
+              print("Kafka is ready")
+              break
+          except Exception as error:
+              print(f"waiting for Kafka ({error.__class__.__name__})")
+              time.sleep(2)
+      else:
+          raise SystemExit("Kafka did not start")
+      EOF
+    - pytest -m kafka -v --junitxml=reports/junit-kafka.xml
+  artifacts:
+    when: always
+    reports:
+      junit: reports/junit-kafka.xml
