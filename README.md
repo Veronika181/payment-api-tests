@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/Veronika181/payment-api-tests/actions/workflows/tests.yml/badge.svg)](https://github.com/Veronika181/payment-api-tests/actions/workflows/tests.yml)
 
+![pytest run: 92 passed, 1 skipped (the Kafka test runs in CI)](docs/images/test-run.png)
+
 Automated tests for a **simulated** bank payment service: SEPA credit transfers and instant payments
 sent as JSON, as ISO 20022 XML and checked over SOAP, with every accepted payment published to Kafka.
 
